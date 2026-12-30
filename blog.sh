@@ -19,5 +19,7 @@ tmux send-keys -t blog:0.1 'cd docs && uv run python -m http.server' C-m
 
 # Ready to blog
 tmux new-window -t blog -n blog_article -c "$PWD/dev/content"
+sleep 0.2
+tmux send-keys -t blog:1.0 'echo "Blog preview: http://localhost:8000"' C-m
 tmux select-window -t blog:1
 tmux attach-session -t blog
