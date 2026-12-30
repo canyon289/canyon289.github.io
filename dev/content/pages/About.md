@@ -92,6 +92,9 @@ save_as: index.html
 <!-- End MailerLite Universal -->
 
 <style type="text/css">
+    .body-page .content {
+        padding-top: 0;
+    }
     /* Headers */
     h1, h2 {
         text-align: center;
@@ -178,6 +181,29 @@ save_as: index.html
         z-index: 1;
     }
     
+    /* Front page logo + photo */
+    .page-title {
+        margin-top: 0;
+    }
+    .front-hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin: 10px auto 20px;
+    }
+    .front-hero .front-logo {
+        display: block;
+        margin: 0;
+    }
+    .front-photo {
+        width: 170px;
+        height: 170px;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
     /* Images */
     .action-link img {
         height: 60px;
@@ -193,7 +219,9 @@ save_as: index.html
     }
 </style>
 
-<svg viewbox="0 0 100 100" style="opacity:100%;max-width:100px;max-height:100px; margin:40px auto;">
+<div class="front-hero">
+<img class="front-photo" src="./images/about/ProfilePhoto.jpg" alt="Ravin Kumar" />
+<svg class="front-logo" viewbox="0 0 100 100" style="opacity:100%;max-width:170px;max-height:170px;">
     <style type="text/css">
         path {
             fill-opacity: 0;
@@ -209,7 +237,7 @@ save_as: index.html
             stroke-dashoffset: 1;
             animation: dash 2s linear forwards,
                        fill-in 0.6s ease forwards 2s,
-                       stroke-fade 0.3s linear forwards 2s;
+                       stroke-fade 0.4s linear forwards 3.4s;
         }
         #R-bulge {
             fill: #00524b;
@@ -217,7 +245,7 @@ save_as: index.html
             stroke-dashoffset: 1;
             animation: dash 1.5s linear forwards,
                        fill-in 0.5s ease forwards 1.5s,
-                       stroke-fade 0.3s linear forwards 1.5s;
+                       stroke-fade 0.4s linear forwards 3.4s;
         }
         #R-leg {
             fill: #00524b;
@@ -225,7 +253,7 @@ save_as: index.html
             stroke-dashoffset: 1;
             animation: dash 0.9s linear forwards 1.5s,
                        fill-in 0.5s ease forwards 2.4s,
-                       stroke-fade 0.3s linear forwards 2.4s;
+                       stroke-fade 0.4s linear forwards 3.4s;
         }
         #R-accent,
         #K-accent {
@@ -260,6 +288,7 @@ save_as: index.html
         <path id="K-accent" d="M 56.2434 45 L 56.2434 55 L 59.5 50 Z" pathLength="1"/>
     </g>
 </svg>
+</div>
 
 <div class="about-container">
 <!-- Left -->
