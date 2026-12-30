@@ -79,12 +79,12 @@ NOTEBOOKS = [
         "skip_cells": 0,
         "output_slug": "BayesianDecisionMaking",
         "frontmatter": (
-            "Title: Bayesian Decision Making\n"
+            "Title: Bayesian Decision Making in Rocket Supply Chains\n"
             "Date: 2019-01-14\n"
             "Category: Statistics\n"
             "Tags: Bayes, Manufacturing\n"
             "Slug: BayesianDecisionMaking\n"
-            "Authors: Ravin Kumar\n"
+            "Authors: Ravin Kumar, Thomas Wiecki\n"
             "Status: Published\n"
         ),
         "intro": "",
