@@ -211,7 +211,7 @@ save_as: index.html
         margin: auto 0;
     }
     .my-work-img-container {
-        width: 80px;
+        width: 120px;
         margin: auto 20px;
     }
     .my-work img {
@@ -319,6 +319,38 @@ save_as: index.html
 </div>
 
 # Highlights
+
+<div><a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"><div class="secondary-box my-work">
+    <div class="my-work-img-container"><img src="./images/about/gemini-robotics-2-5.jpg" /></div>
+    <div class="my-work-text">
+        <h3>Gemini Robotics 2.5</h3>
+        <p>Bringing Gemini's reasoning and thinking capabilities to robots for real-world physical intelligence.</p>
+    </div>
+</div></a></div>
+
+<div><a href="https://deepmind.google/models/gemini-robotics/on-device/"><div class="secondary-box my-work">
+    <div class="my-work-img-container"><img src="./images/about/gemini-robotics-on-device.jpg" /></div>
+    <div class="my-work-text">
+        <h3>Gemini Robotics On-Device</h3>
+        <p>Running Gemini Robotics locally on robots for fast, low-latency physical intelligence.</p>
+    </div>
+</div></a></div>
+
+<div><a href="https://deepmind.google/models/gemini/"><div class="secondary-box my-work">
+    <div class="my-work-img-container"><img src="./images/about/gemini.png" /></div>
+    <div class="my-work-text">
+        <h3>Gemini</h3>
+        <p>Contributed to multiple deployed LLM releases from text-bison (pre Gemini) to Gemini 1-4+. Contributions spanned data, evals, safety and user feedback loops.</p>
+    </div>
+</div></a></div>
+
+<div><a href="https://deepmind.google/models/gemma/dolphingemma/"><div class="secondary-box my-work">
+    <div class="my-work-img-container"><img src="./images/about/dolphingemma.png" /></div>
+    <div class="my-work-text">
+        <h3>DolphinGemma</h3>
+        <p>Supported DolphinGemma model development which expanded LLMs and GenAI to domains past humans.</p>
+    </div>
+</div></a></div>
 
 <div><a href="https://blog.google/innovation-and-ai/technology/developers-tools/functiongemma/"><div class="secondary-box my-work">
     <div class="my-work-img-container"><img src="./images/about/functiongemma.png" /></div>

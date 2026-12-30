@@ -84,7 +84,7 @@ NOTEBOOKS = [
             "Category: Statistics\n"
             "Tags: Bayes, Manufacturing\n"
             "Slug: BayesianDecisionMaking\n"
-            "Authors: Ravin Kumar, Thomas Wiecki\n"
+            "Authors: Ravin Kumar\n"
             "Status: Published\n"
         ),
         "intro": "",

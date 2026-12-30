@@ -3,7 +3,7 @@ Date: 2019-01-14
 Category: Statistics
 Tags: Bayes, Manufacturing
 Slug: BayesianDecisionMaking
-Authors: Ravin Kumar, Thomas Wiecki
+Authors: Ravin Kumar
 Status: Published
 
 (c) 2019 [Thomas Wiecki](https://twitter.com/twiecki) & [Ravin Kumar](https://twitter.com/canyon289)

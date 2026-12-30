@@ -2,9 +2,9 @@
 """
 Append GenAiGuidebook URLs to the Pelican-generated sitemap.xml.
 
-Reads ~/repos/GenAiGuidebook/genaiguidebook/_toc.yml, converts every
-file: entry to its ravinkumar.com/GenAiGuidebook/... URL, and appends
-them to ../docs/sitemap.xml (relative to dev/).
+Reads the GenAI Guidebook TOC (legacy _toc.yml or MyST myst.yml),
+converts every file: entry to its ravinkumar.com/GenAiGuidebook/... URL,
+and appends them to ../docs/sitemap.xml (relative to dev/).
 
 Run as part of the publish flow:
     uv run pelican -s publishconf.py && uv run python append_guidebook_sitemap.py
@@ -13,7 +13,8 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import yaml  # PyYAML, installed transitively via pelican
 
-TOC_PATH = Path.home() / "repos/GenAiGuidebook/genaiguidebook/_toc.yml"
+GUIDEBOOK_DIR = Path.home() / "repos/GenAiGuidebook/genaiguidebook"
+TOC_CANDIDATES = [GUIDEBOOK_DIR / "_toc.yml", GUIDEBOOK_DIR / "myst.yml"]
 SITEMAP_PATH = Path("docs/sitemap.xml")
 BASE_URL = "https://ravinkumar.com/GenAiGuidebook"
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -31,35 +32,53 @@ def toc_file_to_url(file_str: str) -> str:
 
 
 def extract_urls_from_toc(toc: dict) -> list[str]:
-    """Walk the jb-book TOC and collect all file: entries as URLs."""
+    """Walk either a jb-book TOC or MyST toc and collect all file: entries."""
     urls = []
 
-    # root page
-    if "root" in toc:
-        urls.append(toc_file_to_url(toc["root"]))
+    def add(file_str: str) -> None:
+        url = toc_file_to_url(file_str)
+        if url not in urls:
+            urls.append(url)
 
-    for part in toc.get("parts", []):
-        for chapter in part.get("chapters", []):
-            if "file" in chapter:
-                urls.append(toc_file_to_url(chapter["file"]))
-            # nested sections (if any)
-            for section in chapter.get("sections", []):
-                if "file" in section:
-                    urls.append(toc_file_to_url(section["file"]))
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            if "file" in node:
+                add(node["file"])
+            for key in ("parts", "chapters", "sections", "children", "toc"):
+                if key in node:
+                    walk(node[key])
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    # legacy jupyter-book root page
+    if "root" in toc:
+        add(toc["root"])
+
+    # MyST stores its TOC under project.toc; legacy uses top-level parts
+    project = toc.get("project")
+    if isinstance(project, dict) and "toc" in project:
+        walk(project["toc"])
+    else:
+        walk(toc)
 
     return urls
 
 
 def main():
-    if not TOC_PATH.exists():
-        raise FileNotFoundError(f"TOC not found: {TOC_PATH}")
+    toc_path = next((p for p in TOC_CANDIDATES if p.exists()), None)
+    if toc_path is None:
+        raise FileNotFoundError(
+            "TOC not found. Looked for: "
+            + ", ".join(str(p) for p in TOC_CANDIDATES)
+        )
     if not SITEMAP_PATH.exists():
         raise FileNotFoundError(
             f"sitemap.xml not found at {SITEMAP_PATH}. "
             "Run 'uv run pelican -s publishconf.py' first."
         )
 
-    toc = yaml.safe_load(TOC_PATH.read_text())
+    toc = yaml.safe_load(toc_path.read_text())
     new_urls = extract_urls_from_toc(toc)
 
     ET.register_namespace("", NS)
