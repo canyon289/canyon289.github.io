@@ -20,7 +20,11 @@ THEME = "dev/themes/custom"
 
 SUMMARY_MAX_LENGTH = 0
 
-STATIC_PATHS = ['images', 'data', 'js', 'css', 'extra/robots.txt']
+STATIC_PATHS = ['images', 'data', 'js', 'css', 'extra/robots.txt', 'pages/for_ai/for_ai.md']
+
+# Keep the agent brief as plain Markdown, not a rendered HTML page
+PAGE_EXCLUDES = ['pages/for_ai']
+STATIC_EXCLUDE_SOURCES = False
 
 OUTPUT_RETENTION = [".git", "dev", "CNAME"]
 
@@ -93,6 +97,7 @@ MARKDOWN = {
 EXTRA_PATH_METADATA = {
     'images/logo/favicon.ico': {'path': 'favicon.ico'},
     'extra/robots.txt': {'path': 'robots.txt'},
+    'pages/for_ai/for_ai.md': {'path': 'for_ai.md'},
 }
 
 INDEX_SAVE_AS = 'blog.html'

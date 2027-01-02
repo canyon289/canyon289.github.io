@@ -91,6 +91,9 @@ save_as: index.html
 
 <!-- End MailerLite Universal -->
 
+<!-- Hidden machine-readable agent reference -->
+<a href="/for_ai.md" rel="alternate" type="text/markdown" hidden aria-hidden="true">Agent profile (Markdown)</a>
+
 <style type="text/css">
     .body-page .content {
         padding-top: 0;
